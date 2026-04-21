@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portfolio BTS SIO SISR — Jonathan Jean-Charles — Épreuve E5</title>
+<meta name="description" content="Portfolio de professionnalisation BTS SIO option SISR – Épreuve E5 Support et mise à disposition de services informatiques — Jonathan Jean-Charles — Alternance ERA FRANCE." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   PORTFOLIO BTS SIO SISR – E5
+   Design : éditorial, sobre, professionnel
+   Palette : crème profond / encre nuit / ocre
+   ================================================================ */
+
+:root{
+  --bg: #f3ece0;
+  --bg-soft: #ebe2d1;
+  --ink: #14161c;
+  --ink-soft: #2a2d38;
+  --muted: #6b6a64;
+  --line: #1414161a;
+  --accent: #7a2d1a;        /* bordeaux terre */
+  --accent-soft: #b85a3a;
+  --ochre: #b98b2f;
+  --teal: #1f524a;
+  --paper: #faf6ee;
+  --shadow: 0 1px 0 rgba(20,22,28,.08), 0 12px 32px -18px rgba(20,22,28,.25);
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+
+html{ scroll-behavior:smooth; }
+body{
+  font-family:'Manrope', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height:1.65;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings: "ss01","ss02","cv11";
+  overflow-x:hidden;
+}
+
+/* Texture papier subtile */
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  background-image:
+    radial-gradient(circle at 25% 10%, rgba(185,139,47,.05), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(122,45,26,.04), transparent 45%);
+  pointer-events:none;
+  z-index:0;
+}
+
+.container{ max-width:1180px; margin:0 auto; padding:0 2.2rem; position:relative; z-index:1; }
+.container-narrow{ max-width:900px; margin:0 auto; padding:0 2.2rem; position:relative; z-index:1; }
+
+/* ================================================================
+   NAV
+================================================================ */
+nav{
+  position:sticky; top:0; z-index:100;
+  background: rgba(243,236,224,.9);
+  backdrop-filter: blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:1180px; margin:0 auto;
+  padding:1.1rem 2.2rem;
+  display:flex; justify-content:space-between; align-items:center;
+  gap:2rem;
+}
+.nav-brand{
+  font-family:'Fraunces', serif;
+  font-weight:600;
+  font-size:1.15rem;
+  letter-spacing:-0.01em;
+  display:flex; align-items:center; gap:.7rem;
+}
+.nav-brand-mark{
+  display:inline-block;
+  width:30px; height:30px;
+  border:1.5px solid var(--ink);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:.75rem; font-weight:700;
+  font-family:'JetBrains Mono', monospace;
+  background: var(--paper);
+}
+.nav-links{
+  display:flex; gap:2rem;
+  list-style:none;
+  font-size:.85rem;
+  font-weight:500;
+}
+.nav-links a{
+  color:var(--ink-soft);
+  text-decoration:none;
+  padding:.3rem 0;
+  border-bottom:1px solid transparent;
+  transition: all .2s ease;
+}
+.nav-links a:hover{ color:var(--accent); border-bottom-color:var(--accent); }
+
+@media(max-width:780px){
+  .nav-links{ display:none; }
+}
+
+/* ================================================================
+   HERO
+================================================================ */
+.hero{
+  padding: 6rem 0 5rem;
+  position:relative;
+}
+.hero-kicker{
+  display:inline-flex; align-items:center; gap:.6rem;
+  font-family:'JetBrains Mono', monospace;
+  font-size:.78rem;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  color: var(--accent);
+  margin-bottom:2rem;
+}
+.hero-kicker::before{
+  content:""; display:inline-block;
+  width:40px; height:1px;
+  background: var(--accent);
+}
+.hero h1{
+  font-family:'Fraunces', serif;
+  font-weight:400;
+  font-size: clamp(2.8rem, 6vw, 5.4rem);
+  line-height:1.02;
+  letter-spacing:-0.035em;
+  color: var(--ink);
+  margin-bottom:1.8rem;
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+}
+.hero h1 em{
+  font-style:italic;
+  font-weight:400;
+  color: var(--accent);
+}
+.hero-sub{
+  font-size:1.22rem;
+  color: var(--ink-soft);
+  max-width:640px;
+  margin-bottom:3rem;
+  line-height:1.55;
+}
+.hero-meta{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap:1.5rem 2.5rem;
+  padding-top:2rem;
+  border-top:1px solid var(--line);
+  max-width:900px;
+}
+.hero-meta dt{
+  font-family:'JetBrains Mono', monospace;
+  font-size:.72rem;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:var(--muted);
+  margin-bottom:.35rem;
+}
+.hero-meta dd{
+  font-size:.95rem;
+  color:var(--ink);
+  font-weight:500;
+}
+
+/* ================================================================
+   SECTION
+================================================================ */
+section{ padding: 5rem 0; position:relative; }
+
+.section-head{
+  display:flex; align-items:baseline; gap:1.2rem;
+  margin-bottom:3rem;
+  padding-bottom:1.2rem;
+  border-bottom:1px solid var(--line);
+}
+.section-num{
+  font-family:'JetBrains Mono', monospace;
+  font-size:.85rem;
+  color:var(--accent);
+  font-weight:500;
+  white-space:nowrap;
+}
+.section-head h2{
+  font-family:'Fraunces', serif;
+  font-weight:500;
+  font-size:clamp(1.9rem, 3.8vw, 2.7rem);
+  letter-spacing:-0.02em;
+  line-height:1.1;
+  flex:1;
+}
+.section-head .section-tag{
+  font-family:'JetBrains Mono', monospace;
+  font-size:.75rem;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.1em;
+}
+
+.lead{
+  font-family:'Fraunces', serif;
+  font-weight:300;
+  font-size:1.45rem;
+  line-height:1.5;
+  color:var(--ink-soft);
+  margin-bottom:2.5rem;
+  max-width:780px;
+  letter-spacing:-0.01em;
+}
+
+p{ margin-bottom:1.2rem; color:var(--ink-soft); }
+
+/* ================================================================
+   PROFILE CARD (À propos)
+================================================================ */
+.profile-grid{
+  display:grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap:3.5rem;
+  align-items:start;
+}
+@media(max-width:800px){ .profile-grid{ grid-template-columns:1fr; gap:2rem; } }
+
+.profile-card{
+  background: var(--paper);
+  border:1px solid var(--line);
+  padding:2rem;
+  border-radius:4px;
+  box-shadow: var(--shadow);
+  position:relative;
+}
+.profile-card::before{
+  content:""; position:absolute;
+  top:-6px; left:-6px; width:40px; height:40px;
+  border-top:2px solid var(--accent);
+  border-left:2px solid var(--accent);
+}
+.profile-avatar{
+  width:90px; height:90px;
+  border-radius:50%;
+  background: linear-gradient(135deg, var(--accent), var(--ochre));
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Fraunces', serif;
+  font-size:2.2rem; font-weight:600;
+  color: var(--paper);
+  margin-bottom:1.2rem;
+  box-shadow: 0 8px 24px -8px rgba(122,45,26,.4);
+}
+.profile-card h3{
+  font-family:'Fraunces', serif;
+  font-weight:600;
+  font-size:1.3rem;
+  margin-bottom:.3rem;
+  letter-spacing:-0.01em;
+}
+.profile-role{
+  font-size:.88rem;
+  color:var(--muted);
+  margin-bottom:1.5rem;
+  font-family:'JetBrains Mono', monospace;
+}
+.profile-list{ list-style:none; font-size:.9rem; }
+.profile-list li{
+  padding:.55rem 0;
+  border-top:1px dashed var(--line);
+  display:flex; justify-content:space-between;
+  gap:1rem;
+  color:var(--ink-soft);
+}
+.profile-list li span:first-child{
+  font-family:'JetBrains Mono', monospace;
+  font-size:.72rem;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--muted);
+}
+.profile-list li span:last-child{ font-weight:500; color:var(--ink); text-align:right; }
+
+.profile-text p{ font-size:1.02rem; line-height:1.7; }
+.profile-text p:first-of-type::first-letter{
+  font-family:'Fraunces', serif;
+  font-size:3.5rem;
+  font-weight:500;
+  float:left;
+  line-height:.85;
+  margin-right:.5rem;
+  margin-top:.25rem;
+  color:var(--accent);
+}
+
+/* ================================================================
+   BTS PRESENTATION
+================================================================ */
+.bts-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:2rem;
+  margin-top:2rem;
+}
+@media(max-width:760px){ .bts-grid{ grid-template-columns:1fr; } }
+
+.bts-card{
+  background: var(--paper);
+  border:1px solid var(--line);
+  padding:2.2rem;
+  border-radius:4px;
+  position:relative;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.bts-card:hover{ transform:translateY(-3px); box-shadow: var(--shadow); }
+.bts-card.active{
+  border-color: var(--accent);
+  background: linear-gradient(to bottom right, var(--paper), #f7efdd);
+}
+.bts-card.active::after{
+  content:"Ma spécialité";
+  position:absolute; top:1.2rem; right:1.2rem;
+  font-family:'JetBrains Mono', monospace;
+  font-size:.68rem;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  background: var(--accent); color:var(--paper);
+  padding:.3rem .6rem; border-radius:2px;
+}
+.bts-card h4{
+  font-family:'Fraunces', serif;
+  font-size:1.35rem;
+  font-weight:600;
+  margin-bottom:.3rem;
+  letter-spacing:-0.01em;
+}
+.bts-abrev{
+  font-family:'JetBrains Mono', monospace;
+  font-size:.75rem;
+  color:var(--muted);
+  margin-bottom:1.2rem;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+}
+.bts-card ul{
+  list-style:none;
+  font-size:.95rem;
+  color:var(--ink-soft);
+}
+.bts-card ul li{
+  padding:.45rem 0 .45rem 1.4rem;
+  position:relative;
+}
+.bts-card ul li::before{
+  content:"→";
+  position:absolute; left:0;
+  color: var(--accent);
+  font-weight:bold;
+}
+
+/* ================================================================
+   ENTREPRISE
+================================================================ */
+.enterprise-hero{
+  background: var(--ink);
+  color: var(--paper);
+  padding: 3.5rem 3rem;
+  border-radius:6px;
+  position:relative;
+  overflow:hidden;
+  margin-bottom:3rem;
+}
+.enterprise-hero::before{
+  content:"ERA";
+  position:absolute;
+  right:-2rem; bottom:-3rem;
+  font-family:'Fraunces', serif;
+  font-weight:900;
+  font-size:18rem;
+  color:rgba(250,246,238,.05);
+  line-height:1;
+  pointer-events:none;
+}
+.enterprise-hero h3{
+  font-family:'Fraunces', serif;
+  font-size:2.4rem;
+  font-weight:500;
+  margin-bottom:.3rem;
+  letter-spacing:-0.02em;
+}
+.enterprise-hero .enterprise-sub{
+  color: rgba(250,246,238,.6);
+  font-family:'JetBrains Mono', monospace;
+  font-size:.85rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  margin-bottom:2rem;
+}
+.enterprise-stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(140px,1fr));
+  gap:1.5rem;
+  position:relative; z-index:2;
+}
+.enterprise-stats .stat{
+  border-left:2px solid var(--accent-soft);
+  padding-left:1rem;
+}
+.enterprise-stats .stat-val{
+  font-family:'Fraunces', serif;
+  font-size:1.8rem;
+  font-weight:600;
+  color:var(--paper);
+  line-height:1;
+  margin-bottom:.3rem;
+}
+.enterprise-stats .stat-lab{
+  font-size:.75rem;
+  color:rgba(250,246,238,.6);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+
+.enterprise-grid{
+  display:grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap:3rem;
+  margin-bottom:3rem;
+}
+@media(max-width:780px){ .enterprise-grid{ grid-template-columns:1fr; } }
+
+.enterprise-section{ margin-bottom:2rem; }
+.enterprise-section h4{
+  font-family:'Fraunces', serif;
+  font-size:1.3rem;
+  font-weight:600;
+  margin-bottom:.8rem;
+  letter-spacing:-0.01em;
+  display:flex; align-items:center; gap:.6rem;
+}
+.enterprise-section h4::before{
+  content:""; display:inline-block;
+  width:8px; height:8px;
+  background: var(--accent);
+  border-radius:50%;
+}
+.enterprise-section ul{
+  list-style:none;
+  font-size:.95rem;
+  color:var(--ink-soft);
+}
+.enterprise-section ul li{
+  padding:.5rem 0 .5rem 1.5rem;
+  position:relative;
+  border-bottom:1px solid var(--line);
+}
+.enterprise-section ul li:last-child{ border-bottom:none; }
+.enterprise-section ul li::before{
+  content:"▹";
+  position:absolute; left:0;
+  color:var(--ochre);
+}
+
+.info-card{
+  background: var(--paper);
+  border:1px solid var(--line);
+  padding:1.8rem;
+  border-radius:4px;
+}
+.info-card h5{
+  font-family:'JetBrains Mono', monospace;
+  font-size:.78rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:1rem;
+  padding-bottom:.8rem;
+  border-bottom:1px solid var(--line);
+}
+.info-card dl{ display:grid; gap:.9rem; font-size:.88rem; }
+.info-card dt{ color:var(--muted); font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; margin-bottom:.15rem; }
+.info-card dd{ font-weight:500; color:var(--ink); }
+
+/* Mission / Technicien */
+.mission-box{
+  background: var(--bg-soft);
+  border-left:3px solid var(--accent);
+  padding:1.8rem 2rem;
+  border-radius: 0 4px 4px 0;
+  margin-top:2rem;
+}
+.mission-box h4{
+  font-family:'Fraunces', serif;
+  font-size:1.25rem;
+  font-weight:600;
+  margin-bottom:.8rem;
+  color:var(--accent);
+}
+.mission-box p{ font-size:.97rem; line-height:1.7; margin-bottom:0; }
+
+/* ================================================================
+   COMPETENCES E5 — BLOCS
+================================================================ */
+.e5-intro{
+  background: var(--paper);
+  padding: 2.5rem 3rem;
+  border: 1px solid var(--line);
+  border-radius:4px;
+  margin-bottom:3rem;
+  position:relative;
+}
+.e5-intro::before{
+  content:"E5";
+  position:absolute;
+  top:1.5rem; right:2rem;
+  font-family:'Fraunces', serif;
+  font-size:4rem;
+  font-weight:700;
+  color: var(--accent);
+  opacity:.15;
+  line-height:1;
+}
+.e5-intro h3{
+  font-family:'Fraunces', serif;
+  font-size:1.5rem;
+  font-weight:600;
+  margin-bottom:.8rem;
+  letter-spacing:-0.01em;
+}
+.e5-intro p{ font-size:.98rem; margin-bottom:.8rem; }
+.e5-modalites{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap:1rem;
+  margin-top:1.5rem;
+  padding-top:1.5rem;
+  border-top:1px solid var(--line);
+}
+.e5-modalite{
+  font-size:.85rem;
+}
+.e5-modalite strong{
+  display:block;
+  font-family:'JetBrains Mono', monospace;
+  font-size:.72rem;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--accent);
+  margin-bottom:.3rem;
+}
+
+.blocs-grid{
+  display:grid;
+  gap:1.2rem;
+}
+.bloc{
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius:4px;
+  overflow:hidden;
+  transition: all .25s ease;
+}
+.bloc:hover{ border-color:var(--accent); box-shadow: var(--shadow); }
+
+.bloc-head{
+  display:flex;
+  align-items:center;
+  gap:1.5rem;
+  padding:1.5rem 2rem;
+  cursor:pointer;
+  transition: background .2s ease;
+}
+.bloc-head:hover{ background: var(--bg-soft); }
+
+.bloc-num{
+  font-family:'Fraunces', serif;
+  font-size:2.2rem;
+  font-weight:300;
+  color:var(--accent);
+  line-height:1;
+  min-width:60px;
+  font-variant-numeric: oldstyle-nums;
+}
+.bloc-title-wrap{ flex:1; }
+.bloc-title{
+  font-family:'Fraunces', serif;
+  font-size:1.25rem;
+  font-weight:600;
+  letter-spacing:-0.01em;
+  margin-bottom:.25rem;
+}
+.bloc-category{
+  font-family:'JetBrains Mono', monospace;
+  font-size:.72rem;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.1em;
+}
+.bloc-toggle{
+  font-size:1.4rem;
+  color:var(--accent);
+  transition: transform .3s ease;
+  font-family:'JetBrains Mono', monospace;
+}
+.bloc.open .bloc-toggle{ transform:rotate(45deg); }
+
+.bloc-body{
+  max-height:0;
+  overflow:hidden;
+  transition: max-height .45s ease;
+  border-top:1px solid transparent;
+}
+.bloc.open .bloc-body{
+  max-height: 3500px;
+  border-top-color: var(--line);
+}
+.bloc-body-inner{
+  padding: 1.8rem 2rem 2rem;
+}
+.bloc-body h5{
+  font-family:'JetBrains Mono', monospace;
+  font-size:.75rem;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:var(--accent);
+  margin-bottom:.8rem;
+  margin-top:1.5rem;
+}
+.bloc-body h5:first-child{ margin-top:0; }
+.bloc-body ul{ list-style:none; font-size:.93rem; }
+.bloc-body ul li{
+  padding:.4rem 0 .4rem 1.4rem;
+  position:relative;
+  color:var(--ink-soft);
+}
+.bloc-body ul li::before{
+  content:"—";
+  position:absolute; left:0;
+  color:var(--ochre);
+}
+.bloc-real{
+  margin-top:1.5rem;
+  padding-top:1.3rem;
+  border-top:1px dashed var(--line);
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap:.6rem;
+}
+.bloc-real a{
+  display:flex; align-items:center; gap:.6rem;
+  padding:.8rem 1rem;
+  background: var(--bg-soft);
+  border-radius:3px;
+  text-decoration:none;
+  color: var(--ink);
+  font-size:.85rem;
+  font-weight:500;
+  border:1px solid transparent;
+  transition:all .2s ease;
+}
+.bloc-real a:hover{
+  background: var(--paper);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateX(2px);
+}
+.bloc-real a::before{
+  content:"PDF";
+  font-family:'JetBrains Mono', monospace;
+  font-size:.65rem;
+  font-weight:600;
+  padding:.15rem .4rem;
+  background: var(--accent);
+  color: var(--paper);
+  border-radius:2px;
+  letter-spacing:.05em;
+  flex-shrink:0;
+}
+.bloc-real a.doc::before{ content:"DOC"; background: var(--teal); }
+.bloc-real a.link::before{ content:"LINK"; background: var(--ochre); }
+
+/* ================================================================
+   TABLEAU DE SYNTHÈSE
+================================================================ */
+.synthese-wrap{
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius:4px;
+  overflow-x:auto;
+}
+.synthese-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:.85rem;
+  min-width:720px;
+}
+.synthese-table th{
+  background: var(--ink);
+  color: var(--paper);
+  padding:1rem 1.2rem;
+  text-align:left;
+  font-family:'JetBrains Mono', monospace;
+  font-size:.72rem;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  font-weight:500;
+  border-bottom:2px solid var(--accent);
+}
+.synthese-table td{
+  padding:1rem 1.2rem;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+  color: var(--ink-soft);
+}
+.synthese-table tr:last-child td{ border-bottom:none; }
+.synthese-table tr:hover td{ background: var(--bg-soft); }
+.synthese-table td:first-child{
+  font-family:'Fraunces', serif;
+  font-weight:600;
+  color: var(--ink);
+  width:26%;
+}
+.synthese-table td:nth-child(2){
+  font-family:'JetBrains Mono', monospace;
+  font-size:.75rem;
+  color: var(--accent);
+  width:14%;
+  white-space:nowrap;
+}
+.synthese-table td:nth-child(3){ width:40%; }
+.synthese-table td:nth-child(4){
+  font-family:'JetBrains Mono', monospace;
+  font-size:.75rem;
+  color: var(--muted);
+}
+
+/* ================================================================
+   VEILLE
+================================================================ */
+.veille-intro-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:1.2rem;
+  margin-bottom:3rem;
+}
+@media(max-width:780px){ .veille-intro-grid{ grid-template-columns:1fr; } }
+
+.veille-theme{
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  padding: 1.8rem;
+  border-radius: 2px;
+}
+.veille-theme .theme-num{
+  font-family:'JetBrains Mono', monospace;
+  font-size:.7rem;
+  color: var(--accent);
+  letter-spacing:.1em;
+  margin-bottom:.6rem;
+}
+.veille-theme h4{
+  font-family:'Fraunces', serif;
+  font-size:1.15rem;
+  font-weight:600;
+  margin-bottom:.8rem;
+  letter-spacing:-0.01em;
+}
+.veille-theme p{
+  font-size:.88rem;
+  color:var(--ink-soft);
+  margin-bottom:0;
+  line-height:1.55;
+}
+
+.veille-theme-block{
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 2rem 2.2rem;
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+}
+.veille-theme-block h4{
+  font-family:'Fraunces', serif;
+  font-size:1.4rem;
+  font-weight:600;
+  margin-bottom:1.2rem;
+  letter-spacing:-0.01em;
+  padding-bottom:.8rem;
+  border-bottom: 1px solid var(--line);
+  display:flex; align-items:center; gap:.8rem;
+}
+.veille-theme-block h4::before{
+  content: attr(data-num);
+  font-family:'JetBrains Mono', monospace;
+  font-size:.8rem;
+  font-weight:500;
+  color: var(--accent);
+  background: var(--bg);
+  padding:.3rem .6rem;
+  border-radius:2px;
+}
+
+.veille-sources{ display:grid; gap:.9rem; }
+.source{
+  display:grid;
+  grid-template-columns: auto 1fr auto;
+  gap:1.2rem;
+  padding: .9rem 1.2rem;
+  background: var(--bg);
+  border-radius:3px;
+  font-size:.88rem;
+  align-items:center;
+  border: 1px solid transparent;
+  transition: all .2s ease;
+}
+.source:hover{
+  border-color: var(--accent);
+  background: var(--paper);
+}
+.source .date{
+  font-family:'JetBrains Mono', monospace;
+  font-size:.72rem;
+  color: var(--muted);
+  white-space:nowrap;
+}
+.source .title{ color: var(--ink-soft); line-height:1.4; }
+.source a.external{
+  text-decoration:none;
+  color: var(--accent);
+  font-family:'JetBrains Mono', monospace;
+  font-size:.72rem;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  padding: .35rem .6rem;
+  border: 1px solid var(--accent);
+  border-radius:2px;
+  transition: all .2s ease;
+  white-space:nowrap;
+}
+.source a.external:hover{ background: var(--accent); color: var(--paper); }
+
+.veille-conclusion{
+  background: linear-gradient(135deg, var(--ink), #1f222c);
+  color: var(--paper);
+  padding: 2.5rem 3rem;
+  border-radius:4px;
+  margin-top:2rem;
+  position:relative;
+}
+.veille-conclusion::before{
+  content:"“";
+  position:absolute;
+  top:-.5rem; left:1.5rem;
+  font-family:'Fraunces', serif;
+  font-size:6rem;
+  color: var(--accent-soft);
+  line-height:1;
+}
+.veille-conclusion h4{
+  font-family:'Fraunces', serif;
+  font-size:1.3rem;
+  margin-bottom:1rem;
+  color: var(--paper);
+  padding-left:1.5rem;
+}
+.veille-conclusion p{
+  color: rgba(250,246,238,.85);
+  font-size:.95rem;
+  line-height:1.7;
+  padding-left:1.5rem;
+}
+.veille-conclusion p:last-child{ margin-bottom:0; }
+
+/* ================================================================
+   REALISATIONS — GRID
+================================================================ */
+.real-intro{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:1rem;
+  margin-bottom:3rem;
+}
+@media(max-width:780px){ .real-intro{ grid-template-columns:1fr; } }
+.real-cat{
+  padding:1.4rem;
+  background:var(--paper);
+  border-top:3px solid;
+  border-radius: 0 0 3px 3px;
+}
+.real-cat.p1{ border-top-color: var(--teal); }
+.real-cat.p2{ border-top-color: var(--ochre); }
+.real-cat.pro{ border-top-color: var(--accent); }
+.real-cat .count{
+  font-family:'Fraunces', serif;
+  font-size:2.5rem;
+  font-weight:700;
+  color: var(--ink);
+  line-height:1;
+  margin-bottom:.3rem;
+}
+.real-cat .label{
+  font-family:'JetBrains Mono', monospace;
+  font-size:.75rem;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color: var(--muted);
+}
+
+.real-group{
+  margin-bottom:3rem;
+}
+.real-group-head{
+  display:flex; align-items:baseline;
+  gap:1rem; margin-bottom:1.5rem;
+  padding-bottom:.8rem;
+  border-bottom:2px solid var(--ink);
+}
+.real-group-head h3{
+  font-family:'Fraunces', serif;
+  font-size:1.6rem;
+  font-weight:600;
+  letter-spacing:-0.01em;
+}
+.real-group-head .chip{
+  font-family:'JetBrains Mono', monospace;
+  font-size:.7rem;
+  background:var(--accent);
+  color:var(--paper);
+  padding:.3rem .7rem;
+  border-radius:2px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+.real-list{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap:1rem;
+}
+.real-item{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:1.3rem 1.5rem;
+  text-decoration:none;
+  color:var(--ink);
+  display:flex; flex-direction:column; gap:.6rem;
+  transition: all .25s ease;
+  position:relative;
+}
+.real-item:hover{
+  border-color:var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.real-item .type-badge{
+  font-family:'JetBrains Mono', monospace;
+  font-size:.65rem;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:.25rem .5rem;
+  border-radius:2px;
+  background:var(--accent);
+  color:var(--paper);
+  align-self:flex-start;
+}
+.real-item .type-badge.doc{ background:var(--teal); }
+.real-item .type-badge.link{ background:var(--ochre); }
+.real-item .real-title{
+  font-family:'Fraunces', serif;
+  font-size:1.05rem;
+  font-weight:600;
+  line-height:1.3;
+  letter-spacing:-0.01em;
+  color: var(--ink);
+}
+.real-item .real-comp{
+  font-family:'JetBrains Mono', monospace;
+  font-size:.7rem;
+  color: var(--muted);
+  margin-top:auto;
+  padding-top:.5rem;
+}
+.real-item::after{
+  content:"↗";
+  position:absolute;
+  top:1.3rem; right:1.3rem;
+  color: var(--accent);
+  font-size:1.1rem;
+  opacity:0;
+  transition: all .25s ease;
+}
+.real-item:hover::after{ opacity:1; transform: translate(2px, -2px); }
+
+/* ================================================================
+   CONTACT
+================================================================ */
+.contact{
+  background: var(--ink);
+  color: var(--paper);
+  padding: 5rem 0 3rem;
+  margin-top:4rem;
+}
+.contact-grid{
+  display:grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap:4rem;
+  align-items:start;
+}
+@media(max-width:780px){ .contact-grid{ grid-template-columns:1fr; gap:2rem; } }
+.contact h2{
+  font-family:'Fraunces', serif;
+  font-size:clamp(2rem, 4vw, 3.2rem);
+  font-weight:400;
+  letter-spacing:-0.02em;
+  line-height:1.05;
+  margin-bottom:1.5rem;
+}
+.contact h2 em{ font-style:italic; color: var(--accent-soft); }
+.contact-lead{
+  color: rgba(250,246,238,.7);
+  font-size:1.05rem;
+  line-height:1.6;
+  margin-bottom:2rem;
+}
+.contact-methods{
+  display:grid; gap:1.2rem;
+}
+.contact-method{
+  padding: 1rem 0;
+  border-top: 1px solid rgba(250,246,238,.1);
+  display:grid;
+  grid-template-columns: 110px 1fr;
+  gap:1rem;
+  align-items:center;
+}
+.contact-method dt{
+  font-family:'JetBrains Mono', monospace;
+  font-size:.72rem;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color: var(--accent-soft);
+}
+.contact-method dd{
+  font-size:1rem;
+  font-weight:500;
+}
+.contact-method dd a{
+  color: var(--paper);
+  text-decoration:none;
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s ease;
+}
+.contact-method dd a:hover{ border-bottom-color: var(--paper); }
+
+.footer-bar{
+  margin-top:4rem;
+  padding-top:2rem;
+  border-top: 1px solid rgba(250,246,238,.15);
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;
+  font-family:'JetBrains Mono', monospace;
+  font-size:.72rem;
+  color: rgba(250,246,238,.5);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+
+/* ================================================================
+   UTILS / ANIMATIONS
+================================================================ */
+@keyframes fadeInUp{
+  from{ opacity:0; transform:translateY(20px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+.hero h1, .hero-kicker, .hero-sub, .hero-meta{
+  animation: fadeInUp .8s ease backwards;
+}
+.hero-kicker{ animation-delay:.1s; }
+.hero h1{ animation-delay:.2s; }
+.hero-sub{ animation-delay:.35s; }
+.hero-meta{ animation-delay:.5s; }
+
+@media print{
+  nav, .bloc-toggle{ display:none; }
+  .bloc-body{ max-height:none !important; }
+  body{ background:white; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============================================================ NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <span class="nav-brand-mark">JJ</span>
+      Portfolio · E5
+    </div>
+    <ul class="nav-links">
+      <li><a href="#profil">Profil</a></li>
+      <li><a href="#formation">Formation</a></li>
+      <li><a href="#entreprise">Entreprise</a></li>
+      <li><a href="#competences">Compétences E5</a></li>
+      <li><a href="#realisations">Réalisations</a></li>
+      <li><a href="#veille">Veille</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============================================================ HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-kicker">Portfolio de professionnalisation · BTS SIO SISR · Session 2026</div>
+    <h1>Jonathan<br>Jean-Charles,<br><em>technicien en devenir.</em></h1>
+    <p class="hero-sub">
+      Étudiant en BTS Services Informatiques aux Organisations — option Solutions d'Infrastructure,
+      Systèmes et Réseaux (SISR) — en alternance chez <strong>ERA FRANCE</strong>, siège national
+      du réseau immobilier. Ce portfolio présente mon parcours de professionnalisation et les compétences
+      acquises dans le cadre de l'épreuve E5 « Support et mise à disposition de services informatiques ».
+    </p>
+    <dl class="hero-meta">
+      <div><dt>Formation</dt><dd>École Ensitech — 2ᵉ année</dd></div>
+      <div><dt>Spécialité</dt><dd>BTS SIO · Option SISR</dd></div>
+      <div><dt>Alternance</dt><dd>ERA FRANCE · Versailles</dd></div>
+      <div><dt>Fonction</dt><dd>Technicien Support</dd></div>
+      <div><dt>Épreuve</dt><dd>E5 — Orale · 40 min</dd></div>
+      <div><dt>Session</dt><dd>2026</dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- ============================================================ PROFIL -->
+<section id="profil">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">01 / À propos</span>
+      <h2>Parcours &amp; profil professionnel</h2>
+      <span class="section-tag">Présentation</span>
+    </div>
+
+    <div class="profile-grid">
+      <aside class="profile-card">
+        <div class="profile-avatar">JJ</div>
+        <h3>Jonathan Jean-Charles</h3>
+        <div class="profile-role">Apprenti technicien support</div>
+        <ul class="profile-list">
+          <li><span>Âge</span><span>Étudiant</span></li>
+          <li><span>Statut</span><span>Alternant</span></li>
+          <li><span>Diplôme visé</span><span>BTS SIO SISR</span></li>
+          <li><span>Année</span><span>2ᵉ année</span></li>
+          <li><span>Lieu</span><span>Île-de-France</span></li>
+          <li><span>Téléphone</span><span>07 66 41 29 34</span></li>
+        </ul>
+      </aside>
+
+      <div class="profile-text">
+        <p class="lead">
+          Passionné par les nouvelles technologies, j'ai choisi de m'engager dans un BTS Services
+          Informatiques aux Organisations, option Solutions d'Infrastructure, Systèmes et Réseaux,
+          en alternance.
+        </p>
+        <p>
+          Cette formation me permet de combiner l'acquisition de solides bases théoriques avec une
+          expérience pratique en entreprise. Mon alternance chez ERA FRANCE, réseau immobilier national,
+          m'offre un terrain d'apprentissage riche : support utilisateur de centaines de franchisés,
+          administration de systèmes de messagerie, déploiement de postes, supervision et gestion
+          du patrimoine informatique.
+        </p>
+        <p>
+          Ce portfolio présente de manière structurée les réalisations menées au cours de mes deux
+          années de formation — aussi bien en milieu scolaire qu'en entreprise — et leur mise en
+          correspondance avec les six activités professionnelles du bloc de compétences évalué
+          lors de l'épreuve E5 du référentiel BTS SIO.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FORMATION -->
+<section id="formation">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">02 / Formation</span>
+      <h2>BTS SIO — une formation, deux spécialités</h2>
+      <span class="section-tag">Diplôme Bac+2</span>
+    </div>
+
+    <p class="lead">
+      Le Brevet de Technicien Supérieur « Services Informatiques aux Organisations » est une formation
+      post-bac de deux ans qui forme des techniciens capables de concevoir et maintenir des solutions
+      informatiques adaptées aux besoins des organisations.
+    </p>
+
+    <div class="bts-grid">
+      <div class="bts-card active">
+        <h4>SISR</h4>
+        <div class="bts-abrev">Solutions d'Infrastructure, Systèmes et Réseaux</div>
+        <ul>
+          <li>Installer et configurer des infrastructures réseaux</li>
+          <li>Gérer la sécurité des systèmes et des données</li>
+          <li>Déployer des serveurs et des solutions d'hébergement</li>
+          <li>Maintenir et sécuriser les environnements informatiques</li>
+          <li>Assurer le support et l'assistance aux utilisateurs</li>
+        </ul>
+      </div>
+      <div class="bts-card">
+        <h4>SLAM</h4>
+        <div class="bts-abrev">Solutions Logicielles &amp; Applications Métiers</div>
+        <ul>
+          <li>Développement de logiciels et d'applications web / mobile</li>
+          <li>Gestion et modélisation de bases de données</li>
+          <li>Analyse des besoins utilisateurs</li>
+          <li>Conception et maintenance de solutions logicielles</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ ENTREPRISE -->
+<section id="entreprise">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">03 / Alternance</span>
+      <h2>ERA FRANCE — entreprise d'accueil</h2>
+      <span class="section-tag">Immobilier · Franchise</span>
+    </div>
+
+    <div class="enterprise-hero">
+      <h3>ERA FRANCE</h3>
+      <div class="enterprise-sub">Siège national · Réseau immobilier · Versailles</div>
+      <div class="enterprise-stats">
+        <div class="stat">
+          <div class="stat-val">425+</div>
+          <div class="stat-lab">Agences en France</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">1 100</div>
+          <div class="stat-lab">Agences en Europe</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">37</div>
+          <div class="stat-lab">Pays</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">1993</div>
+          <div class="stat-lab">Création</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="enterprise-grid">
+      <div>
+        <div class="enterprise-section">
+          <h4>Présentation</h4>
+          <p>
+            ERA France regroupe plus de 425 agences réparties sur l'ensemble du territoire français,
+            faisant partie d'un réseau européen de 1 100 agences dans 37 pays. Le siège social est situé
+            à Versailles. Le réseau emploie des milliers de collaborateurs, tous animés par une passion
+            commune pour l'immobilier et soutenus par le savoir-faire ERA.
+          </p>
+        </div>
+
+        <div class="enterprise-section">
+          <h4>Services proposés</h4>
+          <ul>
+            <li>Achat, vente et location de biens immobiliers résidentiels et commerciaux</li>
+            <li>Estimation de biens via une méthode propriétaire combinant plusieurs techniques d'évaluation</li>
+            <li>Gestion locative pour les propriétaires</li>
+            <li>Accompagnement personnalisé des vendeurs et acquéreurs</li>
+          </ul>
+        </div>
+
+        <div class="enterprise-section">
+          <h4>Innovation &amp; outils numériques</h4>
+          <ul>
+            <li>Plateforme centralisée erafrance.com</li>
+            <li>Outils d'estimation en ligne</li>
+            <li>ERA Business University (formation continue en streaming)</li>
+            <li>Outils marketing mutualisés pour les franchisés</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="info-card">
+        <h5>Structure juridique</h5>
+        <dl>
+          <div><dt>Adresse</dt><dd>18 rue Mansart, 78000 Versailles</dd></div>
+          <div><dt>Forme juridique</dt><dd>SAS — Société par Actions Simplifiée</dd></div>
+          <div><dt>Création</dt><dd>1ᵉʳ février 1993</dd></div>
+          <div><dt>Capital social</dt><dd>453 340 €</dd></div>
+          <div><dt>Chiffre d'affaires</dt><dd>9 092 k€ (social)</dd></div>
+          <div><dt>Taille</dt><dd>Petite entreprise</dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <div class="mission-box">
+      <h4>Ma fonction — Technicien support</h4>
+      <p>
+        J'accompagne les franchisés du réseau (ERA France, TEAM ERA, ERA Prestige, ERA Office, ERA Luxury)
+        dans leurs démarches sur nos plateformes internes. Je gère leur messagerie professionnelle
+        (configuration, anti-spam, quotas, restauration de boîtes, réinitialisation de mots de passe,
+        suivi des flux de messages), assure le déploiement des nouveaux postes informatiques (PC &amp;
+        laptops), traite les incidents et demandes via <strong>GLPI</strong> et <strong>Zendesk</strong>,
+        et prends la main à distance sur les postes utilisateurs. Je contribue également à la gestion
+        du patrimoine informatique et à la supervision des flux des sites web des agences via Google Tag Manager.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ COMPÉTENCES E5 -->
+<section id="competences">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">04 / Référentiel E5</span>
+      <h2>Épreuve E5 — Support et mise à disposition de services informatiques</h2>
+      <span class="section-tag">6 blocs · 40 min</span>
+    </div>
+
+    <div class="e5-intro">
+      <h3>Objectif de l'épreuve</h3>
+      <p>
+        L'épreuve E5 vise à évaluer l'acquisition des compétences décrites dans le bloc
+        « Support et mise à disposition de services informatiques » du référentiel BTS SIO.
+        Elle s'appuie sur les réalisations du dossier numérique du candidat et un entretien avec le jury.
+      </p>
+      <div class="e5-modalites">
+        <div class="e5-modalite">
+          <strong>Forme</strong>
+          Ponctuelle orale
+        </div>
+        <div class="e5-modalite">
+          <strong>Durée totale</strong>
+          40 minutes
+        </div>
+        <div class="e5-modalite">
+          <strong>Phase 1 — 10 min max</strong>
+          Présentation du parcours de professionnalisation et justification des modalités d'acquisition des compétences
+        </div>
+        <div class="e5-modalite">
+          <strong>Phase 2 — 30 min</strong>
+          Échange avec le jury : approfondissement des réalisations et appréciation de la contribution personnelle
+        </div>
+      </div>
+    </div>
+
+    <div class="blocs-grid">
+
+      <!-- BLOC 1 -->
+      <article class="bloc open">
+        <header class="bloc-head" onclick="toggleBloc(this)">
+          <div class="bloc-num">01</div>
+          <div class="bloc-title-wrap">
+            <div class="bloc-title">Gérer le patrimoine informatique</div>
+            <div class="bloc-category">Inventaire · Configuration · Licences</div>
+          </div>
+          <div class="bloc-toggle">+</div>
+        </header>
+        <div class="bloc-body">
+          <div class="bloc-body-inner">
+            <h5>Compétences attendues</h5>
+            <ul>
+              <li>Recenser et identifier les ressources numériques</li>
+              <li>Exploiter les référentiels, normes et standards adoptés</li>
+              <li>Mettre en place et vérifier les niveaux d'habilitation associés aux services</li>
+              <li>Vérifier les conditions de la continuité d'un service informatique</li>
+              <li>Gérer les sauvegardes et les restaurations</li>
+              <li>Vérifier le respect des règles d'utilisation des ressources</li>
+            </ul>
+            <h5>Réalisations associées</h5>
+            <div class="bloc-real">
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_1526a93920cb42dba9365e1084c2903e.pdf" target="_blank" rel="noopener">Mise en place de GLPI — StadiumCompany</a>
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_5e63b2af9d3d4cee84aafee90a4fc605.pdf" target="_blank" rel="noopener">Mise en place d'OCS Inventory — StadiumCompany</a>
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_d43bb91a26ac49d28fc63a88d8dba596.pdf" target="_blank" rel="noopener">GLPI-Agent pour l'inventaire automatisé</a>
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_01deb5ebe49841f89d34dc20879fbc0c.pdf" target="_blank" rel="noopener">Administration DHCP, DNS, AD &amp; forêt Active Directory</a>
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_1c3101dad7f644629e28f449f9c52751.pdf" target="_blank" rel="noopener">Serveur de partage avec sauvegarde</a>
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_b7720cb47d894bb28b91dda761ac1de9.pdf" target="_blank" rel="noopener">Gestion du patrimoine — parc ERA FRANCE</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BLOC 2 -->
+      <article class="bloc">
+        <header class="bloc-head" onclick="toggleBloc(this)">
+          <div class="bloc-num">02</div>
+          <div class="bloc-title-wrap">
+            <div class="bloc-title">Répondre aux incidents et aux demandes d'assistance et d'évolution</div>
+            <div class="bloc-category">Helpdesk · Tickets · Assistance</div>
+          </div>
+          <div class="bloc-toggle">+</div>
+        </header>
+        <div class="bloc-body">
+          <div class="bloc-body-inner">
+            <h5>Compétences attendues</h5>
+            <ul>
+              <li>Collecter, suivre et orienter des demandes</li>
+              <li>Traiter des demandes concernant les services réseau et système, applicatifs</li>
+              <li>Traiter des demandes concernant les applications</li>
+            </ul>
+            <h5>Réalisations associées</h5>
+            <div class="bloc-real">
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_a2f7274cf98949a086ec93b22524026d.docx" target="_blank" rel="noopener" class="doc">Gestion du helpdesk</a>
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_c5930953a77c433e9640c1f505e88adc.pdf" target="_blank" rel="noopener">Support aux utilisateurs — 1ʳᵉ et 2ᵉ année</a>
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_ec00b35ae3a144819902dc26d0793ba9.docx" target="_blank" rel="noopener" class="doc">Configuration boîte mail sur Outlook</a>
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_4d9ddbf114e5470c8ae098313c59d083.docx" target="_blank" rel="noopener" class="doc">Déploiement d'un service de messagerie professionnelle</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BLOC 3 -->
+      <article class="bloc">
+        <header class="bloc-head" onclick="toggleBloc(this)">
+          <div class="bloc-num">03</div>
+          <div class="bloc-title-wrap">
+            <div class="bloc-title">Développer la présence en ligne de l'organisation</div>
+            <div class="bloc-category">Web · SEO · Communication</div>
+          </div>
+          <div class="bloc-toggle">+</div>
+        </header>
+        <div class="bloc-body">
+          <div class="bloc-body-inner">
+            <h5>Compétences attendues</h5>
+            <ul>
+              <li>Participer à la valorisation de l'image de l'organisation sur les médias numériques</li>
+              <li>Référencer les services en ligne de l'organisation et mesurer leur visibilité</li>
+              <li>Participer à l'évolution d'un site Web</li>
+            </ul>
+            <h5>Réalisations associées</h5>
+            <div class="bloc-real">
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_c5f614c6f4084d4f8b4df865375db89a.pdf" target="_blank" rel="noopener">Présence en ligne — dossier de synthèse</a>
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_017d5e339b014277908597e1e009294a.pdf" target="_blank" rel="noopener">Mise en place du site web — StadiumCompany</a>
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_dc7c31130e3045fd8463186569150c1e.docx" target="_blank" rel="noopener" class="doc">Valorisation de l'image de l'organisation ERA France</a>
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_3f61a5b640e44f0a8a1ad6c62dd940e1.docx" target="_blank" rel="noopener" class="doc">Gestion des actualités FAQ pour les franchisés</a>
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_1679d95261e9445bb05a624051664742.docx" target="_blank" rel="noopener" class="doc">Supervision des flux — Google Tag Manager</a>
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_d6d15fcd80134a1ea809496ac6a1b459.pdf" target="_blank" rel="noopener">Projet amélioration fonctionnalité site web</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BLOC 4 -->
+      <article class="bloc">
+        <header class="bloc-head" onclick="toggleBloc(this)">
+          <div class="bloc-num">04</div>
+          <div class="bloc-title-wrap">
+            <div class="bloc-title">Travailler en mode projet</div>
+            <div class="bloc-category">Gestion de projet · Cahier des charges · Équipe</div>
+          </div>
+          <div class="bloc-toggle">+</div>
+        </header>
+        <div class="bloc-body">
+          <div class="bloc-body-inner">
+            <h5>Compétences attendues</h5>
+            <ul>
+              <li>Analyser les objectifs et les modalités d'organisation d'un projet</li>
+              <li>Planifier les activités</li>
+              <li>Évaluer les indicateurs de suivi d'un projet et analyser les écarts</li>
+            </ul>
+            <h5>Réalisations associées</h5>
+            <div class="bloc-real">
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_3f7bd0d9994a4326b701ec2206a9631f.pdf" target="_blank" rel="noopener">Réalisation d'un cahier des charges</a>
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_e3838ca5b8b44b8281246e6f72b0f47a.pdf" target="_blank" rel="noopener">Mise en place infrastructure StadiumCompany (pfSense)</a>
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_a1b333b982ad4f648685b34dc18bd58a.pdf" target="_blank" rel="noopener">Firewall — mise en place pfSense</a>
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_a4799decfda640b0b9c02a52904033c9.pdf" target="_blank" rel="noopener">Gestion de projet — outils internes de la franchise</a>
+              <a href="https://charmed-school-a91.notion.site/Mission14-Portfolio-Projet-professionnel-31d44b03629780d99b2bd6a4e7ef08cc" target="_blank" rel="noopener" class="link">Projet professionnel &amp; veille (Notion)</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BLOC 5 -->
+      <article class="bloc">
+        <header class="bloc-head" onclick="toggleBloc(this)">
+          <div class="bloc-num">05</div>
+          <div class="bloc-title-wrap">
+            <div class="bloc-title">Mettre à disposition des utilisateurs un service informatique</div>
+            <div class="bloc-category">Déploiement · Authentification · Services</div>
+          </div>
+          <div class="bloc-toggle">+</div>
+        </header>
+        <div class="bloc-body">
+          <div class="bloc-body-inner">
+            <h5>Compétences attendues</h5>
+            <ul>
+              <li>Réaliser les tests d'intégration et d'acceptation d'un service</li>
+              <li>Déployer un service</li>
+              <li>Accompagner les utilisateurs dans la mise en place d'un service</li>
+            </ul>
+            <h5>Réalisations associées</h5>
+            <div class="bloc-real">
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_a7f2aeba668649e3bd0f801fbf288baa.pdf" target="_blank" rel="noopener">Authentification centralisée AD ↔ GLPI</a>
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_6e62cef5ce1542859582d864cf664f86.pdf" target="_blank" rel="noopener">Environnement mobile — collaborateurs itinérants</a>
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_4d9ddbf114e5470c8ae098313c59d083.docx" target="_blank" rel="noopener" class="doc">Déploiement service messagerie professionnelle</a>
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_ec00b35ae3a144819902dc26d0793ba9.docx" target="_blank" rel="noopener" class="doc">Configuration boîte mail sur Outlook</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BLOC 6 -->
+      <article class="bloc">
+        <header class="bloc-head" onclick="toggleBloc(this)">
+          <div class="bloc-num">06</div>
+          <div class="bloc-title-wrap">
+            <div class="bloc-title">Organiser son développement professionnel</div>
+            <div class="bloc-category">Veille · CV · Formation continue</div>
+          </div>
+          <div class="bloc-toggle">+</div>
+        </header>
+        <div class="bloc-body">
+          <div class="bloc-body-inner">
+            <h5>Compétences attendues</h5>
+            <ul>
+              <li>Mettre en place son environnement d'apprentissage personnel</li>
+              <li>Mettre en œuvre des outils et stratégies de veille informationnelle</li>
+              <li>Gérer son identité professionnelle</li>
+              <li>Développer son projet professionnel</li>
+            </ul>
+            <h5>Réalisations associées</h5>
+            <div class="bloc-real">
+              <a href="#veille" class="link">Veille technologique structurée (3 thèmes)</a>
+              <a href="https://charmed-school-a91.notion.site/Mission14-Portfolio-Projet-professionnel-31d44b03629780d99b2bd6a4e7ef08cc" target="_blank" rel="noopener" class="link">Projet professionnel — Notion</a>
+              <a href="#profil" class="link">Identité professionnelle — CV &amp; LinkedIn</a>
+              <a href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_a156a46b0e984b62acd1328422422be7.pdf" target="_blank" rel="noopener">Tableau de synthèse E5 (officiel)</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ TABLEAU SYNTHÈSE -->
+<section id="synthese" style="padding-top:2rem;">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">05 / Synthèse</span>
+      <h2>Tableau de synthèse E5</h2>
+      <span class="section-tag">Annexe 8-1 · Session 2026</span>
+    </div>
+
+    <p class="lead">
+      Correspondance entre chaque réalisation du dossier et les activités professionnelles du
+      référentiel de certification.
+    </p>
+
+    <div class="synthese-wrap">
+      <table class="synthese-table">
+        <thead>
+          <tr>
+            <th>Réalisation</th>
+            <th>Bloc E5</th>
+            <th>Contexte &amp; contribution</th>
+            <th>Contexte</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Mise en place GLPI</td>
+            <td>Bloc 1</td>
+            <td>Déploiement de l'outil d'inventaire et de gestion du parc — configuration des règles de ticketing, catégories, habilitations</td>
+            <td>Scolaire · Année 1</td>
+          </tr>
+          <tr>
+            <td>Mise en place OCS Inventory</td>
+            <td>Bloc 1</td>
+            <td>Déploiement de l'agent d'inventaire automatisé sur les postes — synchronisation avec GLPI</td>
+            <td>Scolaire · Année 1</td>
+          </tr>
+          <tr>
+            <td>Administration AD / DHCP / DNS</td>
+            <td>Bloc 1 · 5</td>
+            <td>Gestion d'une forêt Active Directory, des plages DHCP et de la résolution DNS sur infrastructure Windows Server</td>
+            <td>Scolaire · Année 1</td>
+          </tr>
+          <tr>
+            <td>Serveur de partage + sauvegarde</td>
+            <td>Bloc 1</td>
+            <td>Mise en place d'un partage de fichiers sécurisé avec stratégie de sauvegarde programmée</td>
+            <td>Scolaire · Année 1</td>
+          </tr>
+          <tr>
+            <td>Firewall pfSense</td>
+            <td>Bloc 4 · 5</td>
+            <td>Conception et mise en œuvre du pare-feu de périmètre — règles, NAT, VPN, journalisation</td>
+            <td>Scolaire · Année 2</td>
+          </tr>
+          <tr>
+            <td>Infrastructure StadiumCompany</td>
+            <td>Bloc 4 · 5</td>
+            <td>Architecture complète (AD, DHCP, DNS, pfSense, serveur de fichiers) en mode projet</td>
+            <td>Scolaire · Année 2</td>
+          </tr>
+          <tr>
+            <td>Authentification AD ↔ GLPI</td>
+            <td>Bloc 5</td>
+            <td>Mise en place d'un SSO entre l'annuaire AD et GLPI — gestion des habilitations</td>
+            <td>Scolaire · Année 2</td>
+          </tr>
+          <tr>
+            <td>Environnement mobile itinérants</td>
+            <td>Bloc 5</td>
+            <td>Déploiement de postes nomades et accès distant pour les collaborateurs en mobilité</td>
+            <td>Scolaire · Année 2</td>
+          </tr>
+          <tr>
+            <td>Site web StadiumCompany</td>
+            <td>Bloc 3</td>
+            <td>Création et mise en ligne d'un site de présentation — référencement initial</td>
+            <td>Scolaire · Année 2</td>
+          </tr>
+          <tr>
+            <td>Support utilisateurs ERA</td>
+            <td>Bloc 2</td>
+            <td>Traitement des tickets GLPI / Zendesk — prise en main à distance — résolution N1/N2</td>
+            <td>Pro · Année 1 &amp; 2</td>
+          </tr>
+          <tr>
+            <td>Gestion du parc ERA</td>
+            <td>Bloc 1</td>
+            <td>Suivi du patrimoine, affectations, mouvements, licences — déploiement de postes</td>
+            <td>Pro · Année 2</td>
+          </tr>
+          <tr>
+            <td>Déploiement messagerie pro</td>
+            <td>Bloc 2 · 5</td>
+            <td>Création, configuration et validation de boîtes mail pour nouveaux franchisés</td>
+            <td>Pro · Année 2</td>
+          </tr>
+          <tr>
+            <td>Configuration Outlook</td>
+            <td>Bloc 2 · 5</td>
+            <td>Configuration client lourd, résolution des problèmes de connexion et de synchronisation</td>
+            <td>Pro · Année 1 &amp; 2</td>
+          </tr>
+          <tr>
+            <td>Cahier des charges</td>
+            <td>Bloc 4</td>
+            <td>Rédaction d'un cahier des charges technique pour un projet interne</td>
+            <td>Pro · Année 2</td>
+          </tr>
+          <tr>
+            <td>Valorisation image ERA</td>
+            <td>Bloc 3</td>
+            <td>Participation à la communication numérique du réseau franchisé</td>
+            <td>Pro · Année 2</td>
+          </tr>
+          <tr>
+            <td>FAQ &amp; actualités franchisés</td>
+            <td>Bloc 3</td>
+            <td>Rédaction et publication d'actualités et de FAQ sur le portail interne</td>
+            <td>Pro · Année 2</td>
+          </tr>
+          <tr>
+            <td>Google Tag Manager agences</td>
+            <td>Bloc 3</td>
+            <td>Mise en place du suivi analytique des sites web des agences franchisées</td>
+            <td>Pro · Année 2</td>
+          </tr>
+          <tr>
+            <td>Projet amélioration site web</td>
+            <td>Bloc 3 · 4</td>
+            <td>Évolution fonctionnelle du site — analyse des besoins, cahier des charges, recette</td>
+            <td>Pro · Année 2</td>
+          </tr>
+          <tr>
+            <td>Outils internes franchise</td>
+            <td>Bloc 4 · 5</td>
+            <td>Gestion projet de déploiement/évolution des applications métier du réseau</td>
+            <td>Pro · Année 2</td>
+          </tr>
+          <tr>
+            <td>Veille technologique</td>
+            <td>Bloc 6</td>
+            <td>Veille structurée sur 3 axes : automatisation du support, cybersécurité, sécurité réseaux</td>
+            <td>Transversal</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ RÉALISATIONS -->
+<section id="realisations">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">06 / Dossier</span>
+      <h2>Réalisations scolaires &amp; professionnelles</h2>
+      <span class="section-tag">Accès aux documents</span>
+    </div>
+
+    <div class="real-intro">
+      <div class="real-cat p1">
+        <div class="count">05</div>
+        <div class="label">Projets — 1ʳᵉ année</div>
+      </div>
+      <div class="real-cat p2">
+        <div class="count">07</div>
+        <div class="label">Projets — 2ᵉ année</div>
+      </div>
+      <div class="real-cat pro">
+        <div class="count">10</div>
+        <div class="label">Réalisations en entreprise</div>
+      </div>
+    </div>
+
+    <!-- Année 1 -->
+    <div class="real-group">
+      <div class="real-group-head">
+        <h3>Projets scolaires — Année 1</h3>
+        <span class="chip">Fondations</span>
+      </div>
+      <div class="real-list">
+        <a class="real-item" href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_1526a93920cb42dba9365e1084c2903e.pdf" target="_blank" rel="noopener">
+          <span class="type-badge">PDF</span>
+          <div class="real-title">Mise en place de GLPI — StadiumCompany</div>
+          <div class="real-comp">Bloc 1 · Gérer le patrimoine informatique</div>
+        </a>
+        <a class="real-item" href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_5e63b2af9d3d4cee84aafee90a4fc605.pdf" target="_blank" rel="noopener">
+          <span class="type-badge">PDF</span>
+          <div class="real-title">Mise en place OCS pour StadiumCompany</div>
+          <div class="real-comp">Bloc 1 · Inventaire automatisé</div>
+        </a>
+        <a class="real-item" href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_d43bb91a26ac49d28fc63a88d8dba596.pdf" target="_blank" rel="noopener">
+          <span class="type-badge">PDF</span>
+          <div class="real-title">GLPI-Agent — inventaire automatique</div>
+          <div class="real-comp">Bloc 1 · Gérer le patrimoine</div>
+        </a>
+        <a class="real-item" href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_01deb5ebe49841f89d34dc20879fbc0c.pdf" target="_blank" rel="noopener">
+          <span class="type-badge">PDF</span>
+          <div class="real-title">Gestion DHCP, DNS, AD &amp; forêt Active Directory</div>
+          <div class="real-comp">Bloc 1 &amp; 5 · Services d'infrastructure</div>
+        </a>
+        <a class="real-item" href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_1c3101dad7f644629e28f449f9c52751.pdf" target="_blank" rel="noopener">
+          <span class="type-badge">PDF</span>
+          <div class="real-title">Serveur de partage avec sauvegarde</div>
+          <div class="real-comp">Bloc 1 · Continuité de service</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Année 2 -->
+    <div class="real-group">
+      <div class="real-group-head">
+        <h3>Projets scolaires — Année 2</h3>
+        <span class="chip">Mise en œuvre</span>
+      </div>
+      <div class="real-list">
+        <a class="real-item" href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_a1b333b982ad4f648685b34dc18bd58a.pdf" target="_blank" rel="noopener">
+          <span class="type-badge">PDF</span>
+          <div class="real-title">Firewall — mise en place pfSense</div>
+          <div class="real-comp">Bloc 4 &amp; 5 · Sécurité périmétrique</div>
+        </a>
+        <a class="real-item" href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_a7f2aeba668649e3bd0f801fbf288baa.pdf" target="_blank" rel="noopener">
+          <span class="type-badge">PDF</span>
+          <div class="real-title">Authentification centralisée AD ↔ GLPI</div>
+          <div class="real-comp">Bloc 5 · Déploiement de service</div>
+        </a>
+        <a class="real-item" href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_6e62cef5ce1542859582d864cf664f86.pdf" target="_blank" rel="noopener">
+          <span class="type-badge">PDF</span>
+          <div class="real-title">Environnement mobile — itinérants StadiumCompany</div>
+          <div class="real-comp">Bloc 5 · Mise à disposition</div>
+        </a>
+        <a class="real-item" href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_017d5e339b014277908597e1e009294a.pdf" target="_blank" rel="noopener">
+          <span class="type-badge">PDF</span>
+          <div class="real-title">Mise en place site web StadiumCompany</div>
+          <div class="real-comp">Bloc 3 · Présence en ligne</div>
+        </a>
+        <a class="real-item" href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_e3838ca5b8b44b8281246e6f72b0f47a.pdf" target="_blank" rel="noopener">
+          <span class="type-badge">PDF</span>
+          <div class="real-title">Infrastructure StadiumCompany (pfSense)</div>
+          <div class="real-comp">Bloc 4 &amp; 5 · Projet complet</div>
+        </a>
+        <a class="real-item" href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_c5f614c6f4084d4f8b4df865375db89a.pdf" target="_blank" rel="noopener">
+          <span class="type-badge">PDF</span>
+          <div class="real-title">Présence en ligne — dossier</div>
+          <div class="real-comp">Bloc 3 · Communication numérique</div>
+        </a>
+        <a class="real-item" href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_a2f7274cf98949a086ec93b22524026d.docx" target="_blank" rel="noopener">
+          <span class="type-badge doc">DOC</span>
+          <div class="real-title">Gestion du helpdesk</div>
+          <div class="real-comp">Bloc 2 · Incidents &amp; demandes</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Pro -->
+    <div class="real-group">
+      <div class="real-group-head">
+        <h3>Réalisations en milieu professionnel</h3>
+        <span class="chip">ERA FRANCE</span>
+      </div>
+      <div class="real-list">
+        <a class="real-item" href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_c5930953a77c433e9640c1f505e88adc.pdf" target="_blank" rel="noopener">
+          <span class="type-badge">PDF</span>
+          <div class="real-title">Support aux utilisateurs — 1ʳᵉ &amp; 2ᵉ année</div>
+          <div class="real-comp">Bloc 2 · Helpdesk</div>
+        </a>
+        <a class="real-item" href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_b7720cb47d894bb28b91dda761ac1de9.pdf" target="_blank" rel="noopener">
+          <span class="type-badge">PDF</span>
+          <div class="real-title">Gestion de patrimoine parc informatique</div>
+          <div class="real-comp">Bloc 1 · Inventaire &amp; déploiement</div>
+        </a>
+        <a class="real-item" href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_3f7bd0d9994a4326b701ec2206a9631f.pdf" target="_blank" rel="noopener">
+          <span class="type-badge">PDF</span>
+          <div class="real-title">Réalisation cahier des charges</div>
+          <div class="real-comp">Bloc 4 · Mode projet</div>
+        </a>
+        <a class="real-item" href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_dc7c31130e3045fd8463186569150c1e.docx" target="_blank" rel="noopener">
+          <span class="type-badge doc">DOC</span>
+          <div class="real-title">Valorisation de l'image ERA France</div>
+          <div class="real-comp">Bloc 3 · Présence en ligne</div>
+        </a>
+        <a class="real-item" href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_3f61a5b640e44f0a8a1ad6c62dd940e1.docx" target="_blank" rel="noopener">
+          <span class="type-badge doc">DOC</span>
+          <div class="real-title">Gestion des actualités FAQ franchisés</div>
+          <div class="real-comp">Bloc 3 · Communication</div>
+        </a>
+        <a class="real-item" href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_1679d95261e9445bb05a624051664742.docx" target="_blank" rel="noopener">
+          <span class="type-badge doc">DOC</span>
+          <div class="real-title">Supervision flux sites web (Google Tag)</div>
+          <div class="real-comp">Bloc 3 · Mesure d'audience</div>
+        </a>
+        <a class="real-item" href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_ec00b35ae3a144819902dc26d0793ba9.docx" target="_blank" rel="noopener">
+          <span class="type-badge doc">DOC</span>
+          <div class="real-title">Configuration boîte mail Outlook</div>
+          <div class="real-comp">Bloc 2 &amp; 5 · Assistance</div>
+        </a>
+        <a class="real-item" href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_4d9ddbf114e5470c8ae098313c59d083.docx" target="_blank" rel="noopener">
+          <span class="type-badge doc">DOC</span>
+          <div class="real-title">Déploiement service de messagerie professionnelle</div>
+          <div class="real-comp">Bloc 5 · Mise en service</div>
+        </a>
+        <a class="real-item" href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_a4799decfda640b0b9c02a52904033c9.pdf" target="_blank" rel="noopener">
+          <span class="type-badge">PDF</span>
+          <div class="real-title">Gestion projet outils internes franchise</div>
+          <div class="real-comp">Bloc 4 · Mode projet</div>
+        </a>
+        <a class="real-item" href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_d6d15fcd80134a1ea809496ac6a1b459.pdf" target="_blank" rel="noopener">
+          <span class="type-badge">PDF</span>
+          <div class="real-title">Projet amélioration fonctionnalité site web</div>
+          <div class="real-comp">Bloc 3 &amp; 4</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Synthèse officielle -->
+    <div class="real-group">
+      <div class="real-group-head">
+        <h3>Document officiel</h3>
+        <span class="chip">Annexe</span>
+      </div>
+      <div class="real-list">
+        <a class="real-item" href="https://84c90b5a-699e-4a50-931b-dc43e2c02689.filesusr.com/ugd/9650ac_a156a46b0e984b62acd1328422422be7.pdf" target="_blank" rel="noopener">
+          <span class="type-badge">PDF</span>
+          <div class="real-title">Tableau de synthèse — Épreuve E5 (Annexe 8-1)</div>
+          <div class="real-comp">Session 2026 · Document officiel</div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================ VEILLE -->
+<section id="veille">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">07 / Veille</span>
+      <h2>Veille technologique</h2>
+      <span class="section-tag">Bloc 6 · Développement professionnel</span>
+    </div>
+
+    <p class="lead">
+      Ma veille s'organise autour de trois axes complémentaires qui couvrent à la fois les outils
+      de support que je mobilise au quotidien et les enjeux de sécurité qui structurent mon futur
+      métier.
+    </p>
+
+    <div class="veille-intro-grid">
+      <div class="veille-theme">
+        <div class="theme-num">Thème 01</div>
+        <h4>Automatisation du support</h4>
+        <p>IA, chatbots, ITSM, tickets automatisés. Comment rendre les utilisateurs plus autonomes et libérer du temps pour les tâches complexes.</p>
+      </div>
+      <div class="veille-theme">
+        <div class="theme-num">Thème 02</div>
+        <h4>Évolution de la cybersécurité</h4>
+        <p>Alertes, menaces, panorama des cybermenaces 2024-2025 : rester informé pour mieux protéger et réagir plus vite en cas d'incident.</p>
+      </div>
+      <div class="veille-theme">
+        <div class="theme-num">Thème 03</div>
+        <h4>Sécurité des réseaux</h4>
+        <p>Outils de défense, tendances, failles spécifiques (Fortinet, FortiCloud). Connaître les problématiques réelles et les solutions utilisées.</p>
+      </div>
+    </div>
+
+    <!-- THEME 1 -->
+    <div class="veille-theme-block">
+      <h4 data-num="01">Automatisation du support</h4>
+      <div class="veille-sources">
+        <div class="source">
+          <div class="date">29.06.2025</div>
+          <div class="title">5 meilleurs outils d'assistance informatique par IA — InvGate</div>
+          <a class="external" href="https://blog.invgate.com/fr/ia-dans-lassistance-it" target="_blank" rel="noopener">Lire</a>
+        </div>
+        <div class="source">
+          <div class="date">12.12.2024</div>
+          <div class="title">Les solutions d'infogérance en 2025 intègrent de plus en plus l'IA — RCB Informatique</div>
+          <a class="external" href="https://www.rcb-informatique.fr/tendances-infogerance-2025/" target="_blank" rel="noopener">Lire</a>
+        </div>
+        <div class="source">
+          <div class="date">23.07.2024</div>
+          <div class="title">Nouveautés IT 2025 — processus IT automatisés et IA au service du support — Aptenia</div>
+          <a class="external" href="https://www.aptenia.fr/post/les-nouveaut%C3%A9s-it-pour-l-ann%C3%A9e-2025" target="_blank" rel="noopener">Lire</a>
+        </div>
+        <div class="source">
+          <div class="date">19.11.2025</div>
+          <div class="title">Marché IT 2025 : pénurie de talents ou saturation ? — Free-Work</div>
+          <a class="external" href="https://www.free-work.com/fr/tech-it/blog/actualites-informatiques/marche-it-2025-penurie-de-talents-ou-saturation" target="_blank" rel="noopener">Lire</a>
+        </div>
+        <div class="source">
+          <div class="date">15.12.2024</div>
+          <div class="title">7 tendances de l'externalisation IT en 2025 — Alter Solutions</div>
+          <a class="external" href="https://www.alter-solutions.fr/blog/outsourcing-tendances-it-2025" target="_blank" rel="noopener">Lire</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- THEME 2 -->
+    <div class="veille-theme-block">
+      <h4 data-num="02">Évolution de la cybersécurité — alertes &amp; menaces</h4>
+      <div class="veille-sources">
+        <div class="source">
+          <div class="date">31.12.2024</div>
+          <div class="title">Rapport sur l'état de la menace 2024-2025 — Advens</div>
+          <a class="external" href="https://info.advens.fr/fr/rapport-etat-de-la-menace-2025" target="_blank" rel="noopener">Lire</a>
+        </div>
+        <div class="source">
+          <div class="date">24.09.2025</div>
+          <div class="title">Les 22 attaques informatiques à surveiller en 2025 — BeMSP</div>
+          <a class="external" href="https://www.bemsp.fr/attaque-informatique-2025/" target="_blank" rel="noopener">Lire</a>
+        </div>
+        <div class="source">
+          <div class="date">01.06.2025</div>
+          <div class="title">Panorama des cybermenaces 2024/2025 — tendances clés — SNS Security</div>
+          <a class="external" href="https://sns-security.fr/panorama-cybermenaces-2024-2025-tendances-cles-evolutions/" target="_blank" rel="noopener">Lire</a>
+        </div>
+        <div class="source">
+          <div class="date">23.06.2025</div>
+          <div class="title">Cyberattaques 2025 : les 10 menaces clés à surveiller — Oodrive</div>
+          <a class="external" href="https://www.oodrive.com/fr/blog/securite/cybersecurite/top-10-des-cyberattaques-2025/" target="_blank" rel="noopener">Lire</a>
+        </div>
+        <div class="source">
+          <div class="date">14.07.2025</div>
+          <div class="title">État des lieux de la cybersécurité en France (2025) — DFM</div>
+          <a class="external" href="https://dfm.fr/articles/etat-lieux-cybersecurite-france-2025/" target="_blank" rel="noopener">Lire</a>
+        </div>
+        <div class="source">
+          <div class="date">12.11.2025</div>
+          <div class="title">La CNIL donne ses consignes pour renforcer la sécurité des grandes bases de données</div>
+          <a class="external" href="https://www.cnil.fr/fr/consignes-pour-renforcer-la-securite-des-grandes-bases-de-donnees" target="_blank" rel="noopener">Lire</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- THEME 3 -->
+    <div class="veille-theme-block">
+      <h4 data-num="03">Sécurité des réseaux</h4>
+      <div class="veille-sources">
+        <div class="source">
+          <div class="date">17.03.2025</div>
+          <div class="title">Bilan cybersécurité 2024 et perspectives 2025 — Tyrex Cyber</div>
+          <a class="external" href="https://tyrex-cyber.com/bilan-cybersecurite-2024-tendances-2025/" target="_blank" rel="noopener">Lire</a>
+        </div>
+        <div class="source">
+          <div class="date">02.09.2024</div>
+          <div class="title">Quelles sont les tendances de la cybersécurité en 2025 ? — Studi</div>
+          <a class="external" href="https://www.studi.com/fr/blog/metiers-formations/tendances-cybersecurite-avenir-formation" target="_blank" rel="noopener">Lire</a>
+        </div>
+        <div class="source">
+          <div class="date">26.11.2024</div>
+          <div class="title">Cybersécurité : tendances émergentes et à venir — SFR Business</div>
+          <a class="external" href="https://www.sfrbusiness.fr/room/cybersecurite-en-entreprise/tendances-emergentes-et-a-venir/" target="_blank" rel="noopener">Lire</a>
+        </div>
+        <div class="source">
+          <div class="date">14.07.2025</div>
+          <div class="title">Les outils de défense les plus utilisés en 2024 — DFM</div>
+          <a class="external" href="https://dfm.fr/articles/etat-lieux-cybersecurite-france-2025/" target="_blank" rel="noopener">Lire</a>
+        </div>
+        <div class="source">
+          <div class="date">17.12.2025</div>
+          <div class="title">Les failles dans FortiCloud désormais exploitées pour pirater les équipements Fortinet — IT-Connect</div>
+          <a class="external" href="https://www.it-connect.fr/les-failles-dans-forticloud-sso-desormais-exploitees-pour-pirater-les-equipements-fortinet/" target="_blank" rel="noopener">Lire</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="veille-conclusion">
+      <h4>Pour conclure</h4>
+      <p>
+        Cette veille technologique sur l'automatisation du support, la cybersécurité et la sécurité
+        des réseaux est directement utile pour mon futur métier. L'automatisation du support me
+        permet de comprendre comment rendre les utilisateurs plus autonomes grâce aux outils comme
+        les FAQ et les chatbots, et de libérer du temps pour les techniciens sur les tâches plus complexes.
+      </p>
+      <p>
+        La veille en cybersécurité m'aide à rester informé des menaces et des attaques actuelles,
+        afin de mieux protéger les entreprises et réagir plus rapidement en cas d'incident. Enfin,
+        la veille en sécurité des réseaux me permet de mieux connaître les problématiques réelles
+        du métier et les solutions utilisées aujourd'hui. Cette démarche régulière me prépare
+        sérieusement à mon futur métier de technicien en sécurité réseaux.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================ CONTACT -->
+<footer id="contact" class="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <h2>Discutons<br><em>de mon parcours.</em></h2>
+        <p class="contact-lead">
+          Disponible pour tout échange concernant mon portfolio, mes réalisations ou un entretien
+          professionnel. Je réponds sous 48 h.
+        </p>
+      </div>
+      <dl class="contact-methods">
+        <div class="contact-method">
+          <dt>Téléphone</dt>
+          <dd><a href="tel:+33766412934">07 66 41 29 34</a></dd>
+        </div>
+        <div class="contact-method">
+          <dt>E-mail</dt>
+          <dd><a href="mailto:jonathansxm05@gmail.com">jonathansxm05@gmail.com</a></dd>
+        </div>
+        <div class="contact-method">
+          <dt>LinkedIn</dt>
+          <dd>Jonathan Jean-Charles</dd>
+        </div>
+        <div class="contact-method">
+          <dt>Formation</dt>
+          <dd>École Ensitech</dd>
+        </div>
+        <div class="contact-method">
+          <dt>Alternance</dt>
+          <dd>ERA FRANCE — Versailles</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="footer-bar">
+      <div>Portfolio · BTS SIO SISR · Épreuve E5 · Session 2026</div>
+      <div>Jonathan Jean-Charles — Tous droits réservés</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleBloc(head){
+  const bloc = head.parentElement;
+  bloc.classList.toggle('open');
+}
+
+// Ferme / ouvre avec clavier
+document.querySelectorAll('.bloc-head').forEach(h=>{
+  h.setAttribute('tabindex','0');
+  h.setAttribute('role','button');
+  h.addEventListener('keydown', e=>{
+    if(e.key==='Enter' || e.key===' '){ e.preventDefault(); toggleBloc(h); }
+  });
+});
+
+// Smooth scroll pour ancres internes
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', e=>{
+    const targetId = a.getAttribute('href');
+    if(targetId.length>1){
+      const target = document.querySelector(targetId);
+      if(target){
+        e.preventDefault();
+        target.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>
